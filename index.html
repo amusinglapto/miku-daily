@@ -88,7 +88,7 @@ function openItem(id){var d=document.getElementById(id);if(!d)return;d.open=true
   window.scrollTo({top:y,behavior:'smooth'});
   setTimeout(function(){var y2=d.getBoundingClientRect().top+(window.scrollY||document.documentElement.scrollTop)-10;
    if(Math.abs(y2-(window.scrollY||0))>4){window.scrollTo({top:y2,behavior:'smooth'});}},350);
- });}
+ });});}
 function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open;});
  document.querySelectorAll('details.idx-group').forEach(function(g){g.open=open;});}
 document.addEventListener('DOMContentLoaded',function(){
