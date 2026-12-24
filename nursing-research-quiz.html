@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>护理研究题库</title>
+<style>
+:root{--blue:#1d4e89;--mid:#3e7cb1;--bg:#f4f7fa;--card:#fff;--ink:#1c2733;--mut:#6b7a89;--ok:#1e8e4f;--bad:#d64541;--line:#dde6ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:14px 0 6px}
+header h1{margin:0;font-size:24px;color:var(--blue);letter-spacing:2px}
+header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.btn{display:block;width:100%;padding:14px;margin:10px 0;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--blue);border:1.5px solid var(--mid)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;background:#e8f0f8;color:var(--blue);font-size:12px;margin-right:6px}
+.prog{color:var(--mut);font-size:13px;margin:6px 0}
+.stem{font-size:17px;font-weight:600;margin:8px 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px;margin:8px 0;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15.5px;cursor:pointer;color:var(--ink)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--mid);color:var(--mid);text-align:center;line-height:24px;font-size:13px;font-weight:700}
+.opt.sel{border-color:var(--blue);background:#eef4fb}
+.opt.sel .L{background:var(--blue);color:#fff}
+.opt.right{border-color:var(--ok);background:#eaf7ef}.opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fdf0ef}.opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.fb.ok{background:#eaf7ef;color:#145c33}.fb.bad{background:#fdf0ef;color:#8c2b27}
+.fb .exp{color:var(--ink);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.grid button{padding:10px 0;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px;cursor:pointer}
+.grid button.done{background:#e8f0f8;border-color:var(--mid);color:var(--blue);font-weight:700}
+.grid button.cur{outline:2px solid var(--blue)}
+.hist{color:var(--mut);font-size:14px}
+.score{font-size:40px;font-weight:800;color:var(--blue);text-align:center;margin:6px 0}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.small{font-size:13px;color:var(--mut)}
+a{color:var(--mid)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>护理研究题库</h1><p>29 题 · 单选 20 + 多选 9 · 进度保存在本机浏览器</p></header>
+<div id="app"></div>
+</div>
+<script>
+const QUESTIONS = [{"id":1,"type":"single","stem":"某护士检索“老年患者跌倒预防”相关文献，结果仅得到15篇。下列属于扩检措施的是（）","options":["将检索字段由“主题”改为“篇名”","增加一个用逻辑与连接的概念组","限定为核心期刊、近5年","增加用逻辑或连接的同义词","增加同义词并用逻辑或连接，同时减少限定条件"],"answer":["E"],"explanation":"检出太少要扩检：增加同义词用逻辑或连接、减少限定条件；改篇名、加逻辑与概念组、限核心期刊都是缩检。"},{"id":2,"type":"single","stem":"知情同意的三个基本要素是（）","options":["信息、理解、签字","告知、同意、保密","信息、理解、自愿","自愿、保密、补偿","尊重、保密、公正"],"answer":["C"],"explanation":"知情同意三要素是信息、理解、自愿。"},{"id":3,"type":"single","stem":"在知网高级检索中，若希望检索结果最精准，应优先选择的检索字段是（）","options":["主题","关键词","篇名","摘要","全文"],"answer":["C"],"explanation":"篇名字段最能反映文献主题，查准率最高。"},{"id":4,"type":"single","stem":"护士小王采用半结构访谈，深入了解青年乳腺癌患者生育力保存决策过程中的真实体验。该研究属于（）","options":["量性研究","质性研究","循证护理实践","实验性研究","质性研究中的现象学研究"],"answer":["B"],"explanation":"半结构访谈深入了解真实体验，属于质性研究。"},{"id":5,"type":"single","stem":"我国期刊分为“国家级期刊”与“省级期刊”，其划分依据是（）","options":["期刊的影响因子","是否被核心目录收录","期刊的期发行量","主管单位的级别","期刊的创刊年限"],"answer":["D"],"explanation":"国家级/省级按主管单位级别划分，与学术质量无必然关系。"},{"id":6,"type":"single","stem":"科学研究的特点中，“将所要研究的事物分解，然后对具体问题进行具体分析，最后加以综合、概括”体现的是（）","options":["创新性","普遍性","系统性","社会性","客观性"],"answer":["C"],"explanation":"先分解再综合体现系统性。"},{"id":7,"type":"single","stem":"护理研究论文正文通常采用的“四段式”结构，其正确顺序是（）","options":["前言—研究对象与方法—结果—讨论","前言—结果—研究对象与方法—讨论","研究对象与方法—前言—讨论—结果","前言—研究对象与方法—讨论—结果","前言—讨论—研究对象与方法—结果"],"answer":["A"],"explanation":"四段式为前言、研究对象与方法、结果、讨论。"},{"id":8,"type":"single","stem":"下列关于研究目的与研究目标的表述，正确的是（）","options":["两者含义相同，可以互相替代","目标比目的更宏观、更原则","目的是一句概括性说明，目标是若干条可考核的具体任务","目标只能用文字描述，不能量化","目的是概括性、方向性的总体说明，目标是可测量、可考核的具体任务"],"answer":["E"],"explanation":"目的是概括性、方向性的总体说明，目标是可测量、可考核的具体任务。"},{"id":9,"type":"single","stem":"护理研究的基本过程中，紧接“开展文献检索”之后的环节是（）","options":["确定研究对象","明确研究变量和测量工具","选择研究类型和设计","收集研究资料","撰写研究论文"],"answer":["C"],"explanation":"文献检索之后是选择研究类型和设计。"},{"id":10,"type":"single","stem":"下列获取期刊全文的途径中，最正规、应优先使用的是（）","options":["学校图书馆购置的数据库","百度学术的下载链接","网友分享的网盘资源","论文代购网站","在社交平台购买他人分享的电子文档"],"answer":["A"],"explanation":"学校图书馆购置的数据库是最正规优先的全文获取途径。"},{"id":11,"type":"single","stem":"护理论文作者署名应满足的条件不包括（）","options":["参与选定研究课题和制订研究方案","是课题研究的主要执行者","参与论文撰写，能对内容负责并给予全面解释","只要提供了病例资料就必须列为第一作者","能够对研究结果的科学性负责"],"answer":["D"],"explanation":"署名须有实质贡献，仅提供病例资料不能列为第一作者。"},{"id":12,"type":"single","stem":"建构主义范式在方法论上主张（）","options":["演绎，先建立假设再验证","实验对照，量化差异","统计推断，检验假设","归纳，从资料中浮现意义","归纳，从资料中系统编码、提炼主题并生成意义"],"answer":["D"],"explanation":"建构主义主张归纳，从资料中浮现意义。"},{"id":13,"type":"single","stem":"在知网检索式中，用于连接同一概念不同同义词的运算符是（）","options":["逻辑或","逻辑与","逻辑非","双引号","星号"],"answer":["A"],"explanation":"同义词之间用逻辑或连接。"},{"id":14,"type":"single","stem":"下列不属于结构式摘要组成部分的是（）","options":["目的","方法","结果","讨论","结论"],"answer":["D"],"explanation":"结构式摘要包括目的、方法、结果、结论，不含讨论。"},{"id":15,"type":"single","stem":"某研究者为内科住院患者发放护理满意度问卷，填写时间约8分钟。按研究风险分级，该研究的风险等级属于（）","options":["无可预见的影响","暂时的不舒适","较严重的暂时不舒适","永久性伤害的可能","难以预见的永久性伤害"],"answer":["A"],"explanation":"单纯问卷调查属于无可预见的影响。"},{"id":16,"type":"single","stem":"选题的关键要素可概括为“深入分析＋规范化陈述”，下列属于“深入分析”内容的是（）","options":["研究目的与研究目标","研究现状、研究空白点与研究切入点","研究假设与研究课题","论文题目与作者署名","论文的投稿期刊与发表时滞"],"answer":["B"],"explanation":"深入分析指分析研究现状、空白点与切入点。"},{"id":17,"type":"single","stem":"护理研究的定义包含三组关键词，其中“系统的科学探究”指的是（）","options":["研究方法","研究对象","研究目的","研究结果","研究过程"],"answer":["E"],"explanation":"“系统的科学探究”指的是研究过程。"},{"id":18,"type":"single","stem":"研究问题由大到小的一般层次是（）","options":["研究领域→研究主题→科学问题→研究课题","研究课题→科学问题→研究主题→研究领域","研究主题→研究领域→研究课题→科学问题","科学问题→研究课题→研究领域→研究主题","研究领域→科学问题→研究主题→研究课题"],"answer":["A"],"explanation":"由大到小为研究领域、研究主题、科学问题、研究课题。"},{"id":19,"type":"single","stem":"我国护理学成为一级学科、被视为护理研究发展“分水岭”的年份是（）","options":["1859年","2011年","1996年","1952年","2008年"],"answer":["B"],"explanation":"2011年护理学成为一级学科。"},{"id":20,"type":"single","stem":"检索式中“痴呆 非 谵妄”中，“非”的作用是（）","options":["扩大检索范围","连接同一概念的同义词","限定文献类型","排除含有某一概念的文献","限定检索的时间范围"],"answer":["D"],"explanation":"逻辑非用于排除含有某一概念的文献。"},{"id":21,"type":"multi","stem":"关于综述的写作，下列说法正确的有（）","options":["综述的写作步骤包括选题、检索阅读文献、整理资料与拟定提纲、成文与修改","综述具有间接性、评价性和系统性的特点","综述正文一般包括前言、中心部分和小结","综述是对原始研究数据的再次统计分析","综述需对文献进行分析、归纳与评价，避免简单罗列"],"answer":["A","B","C","E"],"explanation":"综述的写作步骤包括选题、检索阅读文献、整理资料与拟定提纲、成文与修改；综述具有间接性、评价性和系统性，正文包括前言、中心部分和小结，需分析归纳评价而非简单罗列；对原始数据再次统计分析是Meta分析。"},{"id":22,"type":"multi","stem":"下列关于护理论文分类的表述，正确的有（）","options":["按体裁只分为研究论文、文献综述和案例报告三类","按写作目的分为学术论文和学位论文","学位论文包括学士论文、硕士论文和博士论文","案例报告与技术革新同属按论文体裁划分的类型","按体裁分为叙述性论文和议论性论文"],"answer":["B","C","D"],"explanation":"按写作目的分为学术论文和学位论文，学位论文包括学士、硕士、博士论文；案例报告与技术革新同属体裁划分。"},{"id":23,"type":"multi","stem":"护理研究的发展趋势包括（）","options":["多学科合作","重视循证实践与证据转化","开展多中心研究","局限于单一学科、单一中心","重视患者报告结局与真实世界研究"],"answer":["A","B","C","E"],"explanation":"趋势是多学科合作、多中心、循证转化、重视患者报告结局与真实世界研究。"},{"id":24,"type":"multi","stem":"护理研究问题的来源包括（）","options":["临床实践中遇到的新问题或新现象","改进工作方法或程序的思考","与同事的正式、非正式学术交流","阅读专业文献，从综述结尾与论著讨论部分发现研究方向","已发表文献中的结论已被证实，不必再作为研究问题"],"answer":["A","B","C","D"],"explanation":"研究问题源于临床实践、工作改进、学术交流和文献阅读。"},{"id":25,"type":"multi","stem":"科研选题应遵循的基本原则包括（）","options":["创新性","科学性","实用性","可行性","趣味性"],"answer":["A","B","C","D"],"explanation":"选题遵循创新性、科学性、实用性、可行性。"},{"id":26,"type":"multi","stem":"参考文献的著录要求包括（）","options":["必须是作者亲自阅读过的最新、与本文关系最密切的公开发表文献","以公开发表的原著为主，数量常为10—20条","采用统一的书写格式和标注方法","只要与主题相关，不必在正文中标注","文献序号按正文中出现的顺序连续编码，并与文内标注一一对应"],"answer":["A","B","C","E"],"explanation":"参考文献须亲自阅读、以公开发表的原著为主（数量常为10—20条）、格式统一、按正文顺序编码并与文内标注对应。"},{"id":27,"type":"multi","stem":"提取检索关键词时应遵循的原则有（）","options":["用名词或名词短语，不用完整句子","核心概念一般不超过3—4个","把研究题目整句直接作为检索词","每个概念都要扩展同义词，英文缩写与全称都要检索","检索词越长越具体，检索结果越准确"],"answer":["A","B","D"],"explanation":"关键词用名词或名词短语，核心概念不超过3—4个，每个概念扩展同义词及英文缩写与全称。"},{"id":28,"type":"multi","stem":"护理研究对护理实践的意义主要体现在（）","options":["提升护理实践的科学性","促进护理质量改进","深化护理学科内涵","替代临床经验与护理常规","增强护士的循证意识与批判性思维能力"],"answer":["A","B","C","E"],"explanation":"护理研究提升科学性、促进质量改进、深化内涵、增强循证意识，但不替代临床经验与护理常规。"},{"id":29,"type":"multi","stem":"下列属于国内核心期刊（目录）的有（）","options":["科学引文索引","北大核心","中国科学引文数据库","中国科技核心","工程索引"],"answer":["B","C","D"],"explanation":"北大核心、中国科学引文数据库、中国科技核心是国内核心期刊目录；科学引文索引、工程索引是国际索引。"}];
+const LETTERS = ["A","B","C","D","E"];
+const byId = {}; QUESTIONS.forEach(q=>byId[q.id]=q);
+const KEY = "nrq_v1";
+let S = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ return fresh(); } }
+function fresh(){ return {wrong:[], sessions:{}, mock:null, history:[]}; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function makePaper(qs){ return shuffle(qs).map(q=>({id:q.id, opts:shuffle(q.options.map((_,i)=>i))})); }
+const app = document.getElementById("app");
+let view = {name:"home"};
+
+function render(){
+  if(view.name==="home") return renderHome();
+  if(view.name==="practice") return renderPractice();
+  if(view.name==="mock") return renderMock();
+  if(view.name==="result") return renderResult();
+}
+function modeLabel(m){ return {all:"全部刷题",single:"单选刷题",multi:"多选刷题",wrong:"错题本"}[m]; }
+function renderHome(){
+  const modes=[["all","全部刷题（29题）"],["single","单选刷题（20题）"],["multi","多选刷题（9题）"],["wrong","错题本（"+S.wrong.length+"题）"]];
+  let h='<div class="card"><b>刷题</b><div class="small">题目和选项都乱序，中途退出回来接着做，答错自动进错题本。</div>';
+  modes.forEach(([m,label])=>{
+    const ses=S.sessions[m];
+    const cont = ses && ses.idx < ses.paper.length ? " · 继续第 "+(ses.idx+1)+"/"+ses.paper.length+" 题" : "";
+    h+='<button class="btn'+(m==="all"?"":" alt")+'" onclick="startPractice(\''+m+'\')" '+(m==="wrong"&&!S.wrong.length?"disabled":"")+'>'+label+cont+'</button>';
+  });
+  h+='</div><div class="card"><b>模拟练习</b><div class="small">随机抽 10 道单选 + 5 道多选，每题 4 分，满分 60。做一半退出也能回来接着做。</div>';
+  h+='<button class="btn" onclick="startMock()">'+(S.mock?"继续模拟练习":"开始模拟练习")+'</button>';
+  if(S.history.length){
+    h+='<div class="hist">历史成绩：'+S.history.slice(-8).reverse().map(x=>esc(x.date)+" · "+x.score+"分").join("　")+'</div>';
+  }
+  h+='</div><p class="small" style="text-align:center">题目来自「护理科研基础随机测试」，21、26 题答案已按结果页更正为 ABCE。</p>';
+  app.innerHTML=h;
+}
+function poolFor(m){
+  if(m==="single") return QUESTIONS.filter(q=>q.type==="single");
+  if(m==="multi") return QUESTIONS.filter(q=>q.type==="multi");
+  if(m==="wrong") return QUESTIONS.filter(q=>S.wrong.includes(q.id));
+  return QUESTIONS;
+}
+window.startPractice=function(m){
+  let ses=S.sessions[m];
+  if(!ses || ses.idx>=ses.paper.length){
+    const pool=poolFor(m); if(!pool.length) return;
+    ses={paper:makePaper(pool), idx:0, answered:{}};
+    S.sessions[m]=ses; save();
+  }
+  view={name:"practice", mode:m, sel:[]}; render();
+};
+function curSes(){ return S.sessions[view.mode]; }
+function renderPractice(){
+  const ses=curSes();
+  if(ses.idx>=ses.paper.length){
+    const total=ses.paper.length;
+    const right=Object.values(ses.answered).filter(a=>a.ok).length;
+    app.innerHTML='<div class="card"><div class="score">'+right+" / "+total+'</div><p style="text-align:center">这一轮刷完了，答对 '+right+' 题。</p>'
+      +'<button class="btn" onclick="restartPractice()">再来一轮（重新乱序）</button>'
+      +'<button class="btn alt" onclick="goHome()">回首页</button></div>';
+    return;
+  }
+  const item=ses.paper[ses.idx], q=byId[item.id];
+  const done=ses.answered[ses.idx];
+  let h='<div class="card"><span class="tag">'+modeLabel(view.mode)+'</span><span class="tag">'+(q.type==="single"?"单选":"多选")+'</span>'
+    +'<div class="prog">第 '+(ses.idx+1)+' / '+ses.paper.length+' 题</div>'
+    +'<div class="stem">'+esc(q.stem)+'</div>';
+  item.opts.forEach((oi,pos)=>{
+    const letter=LETTERS[oi];
+    let cls="opt";
+    if(done){
+      if(q.answer.includes(letter)) cls+=" right";
+      else if(done.sel.includes(letter)) cls+=" wrong";
+    } else if(view.sel.includes(letter)) cls+=" sel";
+    h+='<button class="'+cls+'" onclick="pick(\''+letter+'\')"><span class="L">'+LETTERS[pos]+'</span><span>'+esc(q.options[oi])+'</span></button>';
+  });
+  if(done){
+    const ansText=q.answer.map(l=>esc(q.options[LETTERS.indexOf(l)])).join("；");
+    h+='<div class="fb '+(done.ok?"ok":"bad")+'"><b>'+(done.ok?"回答正确":"回答错误")+'</b><div>正确答案：'+ansText+'</div><div class="exp">'+esc(q.explanation)+'</div></div>';
+    h+='<button class="btn" onclick="nextQ()">'+(ses.idx+1>=ses.paper.length?"看本轮结果":"下一题")+'</button>';
+  } else if(q.type==="multi"){
+    h+='<button class="btn" onclick="confirmMulti()" '+(view.sel.length?"":"disabled")+'>确认答案</button>';
+  }
+  h+='<button class="btn alt" onclick="goHome()">退出（进度已保存）</button></div>';
+  app.innerHTML=h;
+}
+window.pick=function(letter){
+  const ses=curSes(); if(ses.answered[ses.idx]) return;
+  const q=byId[ses.paper[ses.idx].id];
+  if(q.type==="single"){ judge([letter]); }
+  else{
+    const i=view.sel.indexOf(letter);
+    if(i>=0) view.sel.splice(i,1); else view.sel.push(letter);
+    render();
+  }
+};
+window.confirmMulti=function(){ if(view.sel.length) judge(view.sel.slice()); };
+function judge(sel){
+  const ses=curSes(), q=byId[ses.paper[ses.idx].id];
+  const ok = sel.slice().sort().join("")===q.answer.slice().sort().join("");
+  ses.answered[ses.idx]={sel:sel, ok:ok};
+  if(!ok && !S.wrong.includes(q.id)) S.wrong.push(q.id);
+  if(ok && view.mode==="wrong") S.wrong=S.wrong.filter(id=>id!==q.id);
+  save(); render();
+}
+window.nextQ=function(){ const ses=curSes(); ses.idx++; view.sel=[]; save(); render(); window.scrollTo(0,0); };
+window.restartPractice=function(){ delete S.sessions[view.mode]; save(); startPractice(view.mode); };
+window.goHome=function(){ view={name:"home"}; render(); window.scrollTo(0,0); };
+
+window.startMock=function(){
+  if(!S.mock){
+    const singles=shuffle(QUESTIONS.filter(q=>q.type==="single")).slice(0,10);
+    const multis=shuffle(QUESTIONS.filter(q=>q.type==="multi")).slice(0,5);
+    S.mock={paper:makePaper(singles.concat(multis)), idx:0, answers:{}};
+    save();
+  }
+  view={name:"mock"}; render();
+};
+function renderMock(){
+  const m=S.mock, item=m.paper[m.idx], q=byId[item.id];
+  const sel=m.answers[m.idx]||[];
+  let h='<div class="card"><span class="tag">模拟练习</span><span class="tag">'+(q.type==="single"?"单选":"多选")+'</span>'
+    +'<div class="prog">第 '+(m.idx+1)+' / '+m.paper.length+' 题 · 已答 '+Object.keys(m.answers).length+' 题</div>'
+    +'<div class="stem">'+esc(q.stem)+'</div>';
+  item.opts.forEach((oi,pos)=>{
+    const letter=LETTERS[oi];
+    h+='<button class="opt'+(sel.includes(letter)?" sel":"")+'" onclick="mockPick(\''+letter+'\')"><span class="L">'+LETTERS[pos]+'</span><span>'+esc(q.options[oi])+'</span></button>';
+  });
+  h+='<div class="row"><button class="btn alt" onclick="mockGo('+(m.idx-1)+')" '+(m.idx===0?"disabled":"")+'>上一题</button>'
+    +'<button class="btn alt" onclick="mockGo('+(m.idx+1)+')" '+(m.idx===m.paper.length-1?"disabled":"")+'>下一题</button></div>';
+  h+='<div class="grid">'+m.paper.map((_,i)=>'<button class="'+(m.answers[i]?"done":"")+(i===m.idx?" cur":"")+'" onclick="mockGo('+i+')">'+(i+1)+'</button>').join("")+'</div>';
+  h+='<button class="btn" onclick="submitMock()">交卷</button>'
+    +'<button class="btn alt" onclick="goHome()">退出（进度已保存）</button></div>';
+  app.innerHTML=h;
+}
+window.mockPick=function(letter){
+  const m=S.mock, q=byId[m.paper[m.idx].id];
+  let sel=m.answers[m.idx]||[];
+  if(q.type==="single") sel=[letter];
+  else{ const i=sel.indexOf(letter); if(i>=0) sel.splice(i,1); else sel.push(letter); }
+  if(sel.length) m.answers[m.idx]=sel; else delete m.answers[m.idx];
+  save(); render();
+};
+window.mockGo=function(i){ if(i<0||i>=S.mock.paper.length) return; S.mock.idx=i; save(); render(); window.scrollTo(0,0); };
+window.submitMock=function(){
+  const m=S.mock, un=m.paper.length-Object.keys(m.answers).length;
+  if(un>0 && !confirm("还有 "+un+" 题没答，确定交卷吗？")) return;
+  let score=0;
+  const review=m.paper.map((item,i)=>{
+    const q=byId[item.id], sel=m.answers[i]||[];
+    const ok=sel.slice().sort().join("")===q.answer.slice().sort().join("");
+    if(ok) score+=4;
+    if(!ok && sel.length && !S.wrong.includes(q.id)) S.wrong.push(q.id);
+    return {item:item, sel:sel, ok:ok};
+  });
+  const d=new Date();
+  S.history.push({date:(d.getMonth()+1)+"月"+d.getDate()+"日", score:score});
+  S.mock=null; save();
+  view={name:"result", score:score, review:review}; render(); window.scrollTo(0,0);
+};
+function renderResult(){
+  let h='<div class="card"><div class="score">'+view.score+' 分</div><p style="text-align:center">满分 60，答错的题已进错题本。</p>';
+  view.review.forEach((r,i)=>{
+    const q=byId[r.item.id];
+    const your=r.sel.length?r.sel.map(l=>esc(q.options[LETTERS.indexOf(l)])).join("；"):"未答";
+    const ans=q.answer.map(l=>esc(q.options[LETTERS.indexOf(l)])).join("；");
+    h+='<div class="rev"><span class="tag">'+(q.type==="single"?"单选":"多选")+'</span><b>'+(i+1)+'. '+esc(q.stem)+'</b>'
+      +'<div class="'+(r.ok?"":"")+'" style="color:'+(r.ok?"var(--ok)":"var(--bad)")+'">'+(r.ok?"✓ 回答正确":"✗ 回答错误")+'</div>'
+      +'<div class="small">你的答案：'+your+'</div><div class="small">正确答案：'+ans+'</div>'
+      +'<div class="small">'+esc(q.explanation)+'</div></div>';
+  });
+  h+='<button class="btn" onclick="goHome()">回首页</button></div>';
+  app.innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
